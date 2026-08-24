@@ -1,4 +1,4 @@
-package api
+package main
 
 import (
 	"context"
@@ -14,13 +14,18 @@ import (
 	"github.com/homepage408/SIGAP-BE/config"
 	"github.com/homepage408/SIGAP-BE/di"
 	delivery "github.com/homepage408/SIGAP-BE/internal/delivery/http"
+	"github.com/joho/godotenv"
 )
 
 func main() {
 
-	var port = 5500
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
+
+	err := godotenv.Load()
+	if err != nil {
+		log.Fatal("Error loading .env file")
+	}
 
 	cfg, err := config.Load()
 	if err != nil {
@@ -35,11 +40,11 @@ func main() {
 
 	router := delivery.NewRouter(ctx, app)
 
-	srv := NewHTTPServer(router, port)
+	srv := NewHTTPServer(router, cfg.Server.Port)
 	serverErr := make(chan error, 1)
 
 	go func() {
-		log.Printf("HTTP server listening on :%d", port)
+		log.Printf("HTTP server listening on :%d", cfg.Server.Port)
 
 		if err := srv.Start(); err != nil {
 			serverErr <- err
