@@ -9,7 +9,7 @@ CREATE TABLE locations (
     heading_deg NUMERIC(6, 2),
     recorded_at TIMESTAMPTZ NOT NULL,
     device_id VARCHAR(255),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 );
 
 CREATE INDEX idx_locations_participant_recorded ON locations (

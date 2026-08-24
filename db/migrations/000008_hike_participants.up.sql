@@ -10,6 +10,7 @@ CREATE TABLE hike_participants (
     is_leader BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    deleted_at TIMESTAMPTZ NULL,
     UNIQUE (hike_id, participant_code)
 );
 

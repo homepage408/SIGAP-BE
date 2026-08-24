@@ -12,6 +12,7 @@ CREATE TABLE hikes (
     created_by UUID REFERENCES users (id),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    deleted_at TIMESTAMPTZ NULL,
     CONSTRAINT hikes_status_check CHECK (
         status IN (
             'registered',
