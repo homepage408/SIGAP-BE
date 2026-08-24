@@ -1,3 +1,7 @@
+ifneq (,$(wildcard .env))
+include .env
+endif
+
 run:
 	go run cmd/api/main.go
 
@@ -11,11 +15,7 @@ sqlc:
 	sqlc generate
 
 migrate-up:
-	migrate -path db/migrations \
-	-database "postgres://postgres:postgres@localhost:5432/syncra?sslmode=disable" \
-	up
+	migrate -path $(MIGRATION_PATH) -database "$(DATABASE_DSN)" up
 
 migrate-down:
-	migrate -path db/migrations \
-	-database "postgres://postgres:postgres@localhost:5432/syncra?sslmode=disable" \
-	down
+	migrate -path $(MIGRATION_PATH) -database "$(DATABASE_DSN)" down

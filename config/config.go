@@ -2,6 +2,7 @@ package config
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"strconv"
 	"time"
@@ -58,6 +59,7 @@ func Load() (*Config, error) {
 
 	// database
 	cfg.Database.DSN = os.Getenv("DATABASE_DSN")
+	fmt.Println("DSN ", cfg.Database.DSN)
 
 	// apps
 	cfg.Server.AppName = os.Getenv("APPS_NAME")

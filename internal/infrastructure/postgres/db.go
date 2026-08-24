@@ -9,6 +9,7 @@ import (
 )
 
 func InitDatabase(ctx context.Context, cfg *config.Config) (*pgxpool.Pool, error) {
+	fmt.Println("DSN => ", cfg.Database.DSN)
 	dbpool, err := pgxpool.New(ctx, cfg.Database.DSN)
 	if err != nil {
 		// fmt.Println("DB ", dbpool)
